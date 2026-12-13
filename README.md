@@ -14,7 +14,7 @@ Built by **Christopher Woodyard / Vers3Dynamics**, with Washington, DC as the wo
 
 [Open the live sample action sheet](https://nocturne-blue-delta.vercel.app/examples/dc-tonight/action-sheet.html) · [Visit Nocturne](https://nocturne-blue-delta.vercel.app/) · [Do something tonight](#do-something-tonight) · [Quick start](#quick-start) · [Restoration planner](#plan-in-your-browser) · [Restoration example](#a-complete-restoration-example) · [DC estimates](#washington-dc-the-worked-example) · [Documentation](#documentation)
 
-**First real-world validation:** [One-building field pilot](docs/FIELD_PILOT.md) turns a consenting owner's reversible lighting change into a preregistered target/control experiment, with a manifest checked against the trial fingerprint. No owner has been recruited or physical result claimed in this repository. See [the evidence ladder](docs/CLAIMS.md) for what is modeled, self-reported, or measured.
+**First real-world validation:** [One-building field pilot](docs/FIELD_PILOT.md) turns a consenting owner's reversible lighting change into a preregistered target/control experiment, with a manifest checked against the trial fingerprint. No owner has been recruited or physical result claimed in this repository. If you own a building and might take part, start with [what the pilot would ask of you](docs/FOR_BUILDING_OWNERS.md). See [the evidence ladder](docs/CLAIMS.md) for what is modeled, self-reported, or measured.
 
 ## Do something tonight
 
@@ -326,6 +326,7 @@ A practical starting point is **one willing building owner, one avoidable spill 
 | Resource | Contents |
 |---|---|
 | [One-building field pilot](docs/FIELD_PILOT.md) | Owner-permitted randomized crossover, calibration, controls, preregistered measurements and report rules. |
+| [For building owners](docs/FOR_BUILDING_OWNERS.md) | A plain-language page on what the pilot asks of a participating owner, what it won't do, and how to stop. |
 | [Evidence ladder](docs/CLAIMS.md) | Definitions and limits for design, simulated, owner-reported, field-measured and deployed claims. |
 | [DC Tonight](docs/TONIGHT.md) | Same-night owner actions, a coordinated closing routine, official reporting routes, the night's darkness and Moon, packet format and completion accounting. |
 | [Restoration workflow](docs/RESTORATION.md) | Project schema, units, optimization guarantees, ranges, interactions, physical derivation, trial design and measurement analysis. |
