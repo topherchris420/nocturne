@@ -59,3 +59,36 @@ def test_the_page_says_so_when_its_scripts_do_not_arrive():
     waiting = re.sub(r"<noscript>.*?</noscript>", "", main, flags=re.S)
     assert "<h1>" in waiting
     assert links(waiting) == ["index.html"]                   # a way to try again that needs no script
+
+
+def anchors(markdown):
+    """The section links GitHub gives a page's headings."""
+    text = re.sub(r"```.*?```", "", markdown, flags=re.S)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).strip().replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", text)}
+
+
+@pytest.mark.parametrize("path", ["README.md", "docs/GUIDE.md"])
+def test_every_link_in_the_readme_and_guide_leads_somewhere(path):
+    text = page(path)
+    found = re.findall(r"\]\(([^)\s]+)\)", text) + links(text)
+    assert found
+    for link in found:
+        if re.match(r"https?:", link):
+            hosted = re.match(r"https://nocturne-blue-delta\.vercel\.app/([^#]*)", link)
+            assert not hosted or (ROOT / (hosted.group(1) or "index.html")).is_file(), link
+            continue
+        name, _, section = link.partition("#")
+        target = (ROOT / path).parent / name if name else ROOT / path
+        assert target.exists(), link
+        if section and target.suffix == ".md":
+            assert section in anchors(target.read_text(encoding="utf-8")), link
+
+
+def test_the_readme_opens_with_the_tool_and_describes_its_pictures():
+    text = page("README.md")
+    assert re.search(r'href="([^"]+)"', text).group(1).endswith("/tonight/index.html")
+    pictures = re.findall(r"<img [^>]+>", text)
+    assert len(pictures) >= 5
+    for picture in pictures:
+        assert re.search(r'alt="[^"]{10,}"', picture), picture
+
