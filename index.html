@@ -206,7 +206,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 .qa .answer p { color: var(--muted-foreground); line-height: 1.65; padding: 0 48px 24px 0; }
 .qa code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; color: var(--foreground);
   background: var(--secondary); padding: 1px 6px; border-radius: 3px; }
-.qa .answer a, .footer-note a { text-decoration: underline; text-underline-offset: 3px; }
+.qa .answer a, .footer-note a, .tool .inline, .cta .owners a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Call to action */
 .cta { background: var(--foreground); color: var(--primary-foreground); text-align: center; }
@@ -215,6 +215,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 .cta h2 { font-size: clamp(30px, 4.6vw, 60px); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 32px; }
 .cta p { color: color-mix(in oklch, var(--primary-foreground) 70%, transparent); font-size: clamp(18px, 1.6vw, 20px); line-height: 1.65;
   max-width: 42rem; margin: 0 auto 48px; }
+.cta .owners { margin: 40px auto 0; font-size: 16px; }
 .cta .actions { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
 @media (min-width: 640px) { .cta .actions { flex-direction: row; } }
 .btn-solid, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 32px;
@@ -267,7 +268,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
       <li><a href="#services">What you can do</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#contact" class="btn-light">Get started</a>
+    <a href="tonight/index.html" class="btn-light">Start tonight</a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
       <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -282,7 +283,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
         <li><a href="#services">What you can do</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a href="#contact" class="btn-light">Get started</a>
+      <a href="tonight/index.html" class="btn-light">Start tonight</a>
     </div>
   </div>
 </header>
@@ -298,8 +299,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
         <p class="eyebrow">Open-source night restoration</p>
         <h1>Light where it is needed.<br><span>Darkness where it is not.</span></h1>
         <div class="hero-example">
-          <a href="examples/dc-tonight/action-sheet.html">Open a sample action sheet</a>
-          <small>Fictional example · no installation</small>
+          <a href="tonight/index.html">Switch off a light tonight</a>
+          <small>Free, no account, works on your phone</small>
         </div>
       </div>
     </div>
@@ -396,7 +397,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
         <div class="tool reveal" style="transition-delay:0ms">
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
           <h3>Act tonight</h3>
-          <p>Turn an existing switch, timer or blind into a named-owner action, a calendar handoff and a record of what actually happened, laid over that night's real darkness and Moon.</p>
+          <p>Name a light nobody needs overnight and who switches it off. Get reminders that repeat, a sheet for closing staff and a record, checked each morning, of the nights it really happened. <a class="inline" href="tonight/index.html">Set up a light</a>.</p>
         </div>
         <div class="tool reveal" style="transition-delay:150ms">
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -442,11 +443,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
         </div>
         <div class="qa">
           <button aria-expanded="false" aria-controls="a5" id="q5"><span>What does it run on?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="answer" id="a5" role="region" aria-labelledby="q5"><div><p>Python 3.10 or newer, under the MIT license. The planner opens in your browser, runs on your own computer and sends nothing to lights. The example pages on this site open without installing anything.</p></div></div>
+          <div class="answer" id="a5" role="region" aria-labelledby="q5"><div><p><a href="tonight/index.html">Setting up a light</a> needs only a browser, on a phone or a computer. What you enter stays in that browser. The planner, trials and city tools need Python 3.10 or newer; they run on your own computer and send nothing to lights. Everything is under the MIT license.</p></div></div>
         </div>
         <div class="qa">
           <button aria-expanded="false" aria-controls="a6" id="q6"><span>How do I get started?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="answer" id="a6" role="region" aria-labelledby="q6"><div><p>Install it from GitHub, then run <code>nocturne app --tonight</code> to plan a first night, or <code>nocturne app</code> for the restoration planner. <a href="https://github.com/topherchris420/nocturne/blob/main/docs/TONIGHT.md">The DC Tonight field guide</a> walks through a first night step by step.</p></div></div>
+          <div class="answer" id="a6" role="region" aria-labelledby="q6"><div><p><a href="tonight/index.html">Set up one light</a>, get the owner’s agreement, and check it in the morning. <a href="https://github.com/topherchris420/nocturne/blob/main/docs/TONIGHT.md">The field guide</a> walks through a first night. To plan for a whole district, <a href="https://github.com/topherchris420/nocturne#quick-start">install Nocturne</a> and run <code>nocturne app</code>.</p></div></div>
         </div>
       </div>
     </div>
@@ -459,9 +460,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
         <h2>Ready to give the night<br>some <span class="hl">room</span>?</h2>
         <p>Choose one unnecessary circuit or one glowing window. Give the change an owner, a time and a morning check, then coordinate the next willing neighbour.</p>
         <div class="actions">
-          <a class="btn-solid" href="https://github.com/topherchris420/nocturne#quick-start">Get the code <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn-ghost" href="https://github.com/topherchris420/nocturne/blob/main/docs/TONIGHT.md">Read the field guide</a>
+          <a class="btn-solid" href="tonight/index.html">Set up a light <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn-ghost" href="https://github.com/topherchris420/nocturne#quick-start">Get the code</a>
         </div>
+        <p class="owners">Own a building? <a href="https://github.com/topherchris420/nocturne/blob/main/docs/FOR_BUILDING_OWNERS.md">Help measure what one light does to the sky</a>.</p>
       </div>
     </div>
   </section>
@@ -477,6 +479,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
       <div>
         <h4>Explore</h4>
         <ul>
+          <li><a href="tonight/index.html">Set up a light</a></li>
           <li><a href="examples/dc-tonight/action-sheet.html">Action sheet</a></li>
           <li><a href="examples/restoration/report.html">Restoration report</a></li>
           <li><a href="docs/brief.html">Decision brief</a></li>

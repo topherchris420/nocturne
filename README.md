@@ -12,13 +12,26 @@ Built by **Christopher Woodyard / Vers3Dynamics**, with Washington, DC as the wo
 
 > **Research prototype · Python 3.10+ · MIT license.** The planner (in a browser or on the command line), physics derivation, simulations, reports, integration checks and trial-analysis tools run today. Nocturne does not connect to a city's lighting system: contracts, equipment tests, safety reviews and the import itself remain deployment work, and the software records them rather than assuming them. DC results are model estimates; the restoration demonstrations use entirely invented data.
 
-[Open the live sample action sheet](https://nocturne-blue-delta.vercel.app/examples/dc-tonight/action-sheet.html) · [Visit Nocturne](https://nocturne-blue-delta.vercel.app/) · [Do something tonight](#do-something-tonight) · [Quick start](#quick-start) · [Restoration planner](#plan-in-your-browser) · [Restoration example](#a-complete-restoration-example) · [DC estimates](#washington-dc-the-worked-example) · [Documentation](#documentation)
+**[Switch off a light tonight](https://nocturne-blue-delta.vercel.app/tonight/index.html)** (no installation) · [Visit Nocturne](https://nocturne-blue-delta.vercel.app/) · [Do something tonight](#do-something-tonight) · [Quick start](#quick-start) · [Restoration planner](#plan-in-your-browser) · [Restoration example](#a-complete-restoration-example) · [DC estimates](#washington-dc-the-worked-example) · [Documentation](#documentation)
 
 **First real-world validation:** [One-building field pilot](docs/FIELD_PILOT.md) turns a consenting owner's reversible lighting change into a preregistered target/control experiment, with a manifest checked against the trial fingerprint. No owner has been recruited or physical result claimed in this repository. If you own a building and might take part, start with [what the pilot would ask of you](docs/FOR_BUILDING_OWNERS.md). See [the evidence ladder](docs/CLAIMS.md) for what is modeled, self-reported, or measured.
 
 ## Do something tonight
 
 **The part we can address immediately is unnecessary light on property whose owner can act.** A facade can stop glowing after closing. An occupied office can close its existing blinds. A closing checklist can include the dedicated decorative circuit. The people doing the work need a clear handoff and a way to record exceptions.
+
+### In your browser, nothing to install
+
+**[Set up a light](https://nocturne-blue-delta.vercel.app/tonight/index.html)** on a phone or a computer, in any of 17 cities:
+
+1. **Set up** the light, the hours nobody needs it, who switches it off, and what must stay lit. It won't start until the owner's agreement and the other checks are recorded.
+2. **Repeat** it every night or on chosen days, with calendar reminders and a printable sheet for closing staff.
+3. **Check** each morning: done, skipped or problem. A night nobody checked never counts as done.
+4. **Share** the running record: nights done, hours off after dark, and estimated electricity when the wattage is known.
+
+What you enter stays in that browser: the page's content policy blocks it from contacting any server. That also means one record per browser, with a backup file to move or keep it. [How it counts](docs/TONIGHT.md#the-version-in-your-browser).
+
+### On your computer, one night in detail
 
 After the [quick-start installation](#quick-start):
 
@@ -54,6 +67,7 @@ For a real project, use **Start fresh**, record your own observations, and save 
 
 | Start with a question | Use Nocturne to… |
 |---|---|
+| Who switches this light off every night, and does it really happen? | [Set up a light](https://nocturne-blue-delta.vercel.app/tonight/index.html) in the browser: repeating reminders, a morning check and a record to share. |
 | What can I change tonight with the equipment already here? | Make owner action sheets, route spill reports, export calendar handoffs and reconcile completion receipts in **DC Tonight**. |
 | When is it truly dark tonight, and where is the Moon? | See sunset, astronomical darkness and the Moon for any DC night, with each owner's window laid over it, in **DC Tonight** and its action sheet. |
 | Which changes would reach our darkness target? | Choose a portfolio across named owners, observation points and weather scenarios, within a budget and declared service constraints. |
@@ -69,10 +83,11 @@ For a real project, use **Start fresh**, record your own observations, and save 
 
 ## Explore without installing
 
-These hosted examples run without an account or installation. They do not connect to live lights.
+These pages run without an account or installation. They do not connect to live lights.
 
 | Open in your browser | What to explore |
 |---|---|
+| [Set up a light](https://nocturne-blue-delta.vercel.app/tonight/index.html) | The working tool, not an example. It keeps your own lights and checks in your browser. |
 | [DC Tonight action sheet](https://nocturne-blue-delta.vercel.app/examples/dc-tonight/action-sheet.html) | A fictional block's owner handoff and pending morning checks, set against that night's darkness and Moon. |
 | [Restoration report](https://nocturne-blue-delta.vercel.app/examples/restoration/report.html) | The selected interventions, costs and remaining sky brightness in a synthetic district. |
 | [Derived-district report](https://nocturne-blue-delta.vercel.app/examples/restoration/derived-report.html) | The same brief with geometry-derived effects, atmosphere scenarios, uncertainty ranges and a rebound. |
@@ -315,7 +330,7 @@ The planning tools operate around that model: estimate annual effects, export sc
 - **Engineering and integration.** Python controller behavior needs hardware implementation and field testing. Nocturne checks schedules against declared controller limits and records the approvals, but the controller profiles must be confirmed on the bench, the import into DDOT's system is the integrator's work, and contracts, permissions and photometric safety reviews belong to the people responsible. Declared service fractions and review flags do not establish photometric safety.
 - **Local evidence.** Source contributions, intervention effects, costs, owner permissions, traffic and existing schedules need verification. Some inventory wattages are imputed from comparable fixtures.
 - **Model coverage.** Restoration targets hold only across supplied scenarios and within supplied ranges, which carry no probabilities. Derived coefficients use single scattering without terrain, buildings, Earth curvature or real luminaire distributions, and need calibrating against measurements. Interactions between owners must be declared from evidence; the software cannot discover them.
-- **Ease of use.** The browser tools cover restoration planning and DC Tonight's owner actions, but still need Python installed and one command to start. Exported action sheets work offline without Python. There is no packaged installer, shared multi-user deployment or GIS import yet.
+- **Ease of use.** Setting up, repeating and checking a light needs only a browser. The restoration planner and DC Tonight's detailed one-night packet still need Python and one command to start. There is no packaged installer, shared multi-user record or GIS import yet.
 - **Safety monitoring.** The crash-data brake can flag concerning observations; a “continue” result does not prove safety.
 - **Economics and participation.** New adaptive controllers do not pay for themselves through energy savings alone at ordinary hardware costs in this model. Multi-owner gains require actual participation.
 
