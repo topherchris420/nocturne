@@ -15,10 +15,18 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5"/><path d="M0 -10A10 10 0 0 1 0 10A3.5 10 0 0 0 0 -10Z"/></svg>Nocturne</a>
-  <a href="#/" id="home">Your lights</a>
+  <a href="#/" id="home" hidden>Your lights</a>
 </header>
 <div id="warning" class="warning" role="alert" hidden></div>
-<main id="app"><noscript><p>This page needs JavaScript. It runs entirely in your browser and sends nothing.</p></noscript></main>
+<main id="app">
+  <noscript><p>This page needs JavaScript. It runs entirely in your browser and sends nothing.</p></noscript>
+  <!-- app.js replaces this. It is only seen when a script is slow or never arrives. -->
+  <div class="unloaded">
+    <h1>This page hasn’t finished loading</h1>
+    <p class="lede">Check your connection, then try again. Anything you’ve already saved in this browser is still here.</p>
+    <p><a class="button main" href="index.html">Try again</a></p>
+  </div>
+</main>
 <div id="status" class="status" role="status"></div>
 <footer class="foot">
   <p>No account. What you enter stays in this browser unless you share it.</p>

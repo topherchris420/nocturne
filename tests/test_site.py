@@ -51,3 +51,11 @@ def test_the_page_can_not_send_what_a_building_enters():
     assert "default-src 'none'" in policy and "connect-src" not in policy and "http" not in policy
     scripts = page("tonight/app.js") + page("tonight/engine.js")
     assert not re.search(r"\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|innerHTML|insertAdjacentHTML", scripts)
+
+
+def test_the_page_says_so_when_its_scripts_do_not_arrive():
+    # app.js replaces what is inside <main>. Until it does, that must not be an empty screen.
+    main = re.search(r'<main id="app">(.*?)</main>', page("tonight/index.html"), re.S).group(1)
+    waiting = re.sub(r"<noscript>.*?</noscript>", "", main, flags=re.S)
+    assert "<h1>" in waiting
+    assert links(waiting) == ["index.html"]                   # a way to try again that needs no script
