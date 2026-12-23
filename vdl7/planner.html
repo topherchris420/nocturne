@@ -803,7 +803,15 @@ document.getElementById("open").addEventListener("change", async (e) => {
 window.addEventListener("beforeunload", (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
 (async function start() {
-  if (!token) { document.getElementById("panel").replaceChildren(h("p", { class: "empty", text: "Open the address “nocturne app” printed in your terminal, including its #token part." })); return; }
+  if (!token) {
+    const local = ["127.0.0.1", "localhost"].includes(location.hostname);
+    const web = h("a", { text: "Set up one light in your browser" });
+    web.href = "../tonight/index.html";
+    document.getElementById("panel").replaceChildren(local
+      ? h("p", { class: "empty", text: "Open the address “nocturne app” printed in your terminal, including its #token part." })
+      : h("p", { class: "empty" }, "This planner runs on your own computer: install Nocturne, then run “nocturne app”. ", web, " needs no installation."));
+    return;
+  }
   try {
     const s = await api("GET", "/api/session");
     state.file = s.file; state.writable = s.writable;

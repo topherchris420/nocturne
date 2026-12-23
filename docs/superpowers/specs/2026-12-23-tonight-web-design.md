@@ -43,6 +43,8 @@ Accounts, a shared team dashboard, light control, and any claim about sky bright
 - **Only hours between sunset and sunrise count.** A routine runs all year; a 06:00 end in June would
   otherwise credit daylight when the light might already be off. This can only understate.
 - **Editing never rewrites history.** A change takes effect from the next window that has not begun.
+- **Agreement covers what was agreed.** Changing the hours, nights, place or switch clears the owner's
+  agreement and the service review. The same switch can't run as two lights.
 - **A check opens when the window ends and stays open for seven days**, so Monday can cover a weekend.
   After that the night stays "not checked".
 - **"Done" is a statement, shown next to the button:** off for the whole window, needed light stayed on,

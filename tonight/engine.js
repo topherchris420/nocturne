@@ -220,6 +220,23 @@
     ].filter(([ok]) => !ok).map(([, reason]) => reason);
   }
 
+  // One answer changed. The owner agreed to, and someone thought through, this light at these hours: changing
+  // any of that asks them again.
+  function change(fields, key, value) {
+    const out = Object.assign({}, fields, { [key]: value });
+    if (["city", "kind", "location", "circuit", "start", "end", "days"].includes(key) && String(fields[key]) !== String(value)) {
+      out.authorized = out.service_reviewed = out.baseline_on = false;
+    }
+    return out;
+  }
+
+  // A switch belongs to one running light, so its hours and electricity are counted once.
+  function refuseDuplicate(id, fields, others) {
+    const place = (f) => [f.city, f.location, f.circuit].map((x) => x.trim().toLowerCase()).join("\n");
+    const twin = (others || []).find((l) => l.id !== id && current(l).active && fields.circuit && place(current(l)) === place(fields));
+    if (twin) throw new Error(`“${current(twin).label}” already uses this switch or these blinds. Edit that one, or stop it first.`);
+  }
+
   // The next night whose window has not begun: when a new light, an edit or a stop takes effect.
   function firstNight(fields, now) {
     const night = tonight(fields.city, now);
@@ -231,16 +248,18 @@
   }
   const current = (light) => light.versions[light.versions.length - 1];
 
-  function saveLight(light, raw, now, id) {
+  function saveLight(light, raw, now, id, others) {
     const fields = cleanFields(raw);
     const active = light ? current(light).active : true;
+    if (active) refuseDuplicate(id, fields, others);
     // An edit waits for the later of the old and new windows, so it cannot reach into one already under way.
     const from = [fields].concat(light ? current(light) : []).map((f) => firstNight(f, now)).sort().pop();
     return withVersion(light || { id, versions: [] }, Object.assign({ from, active }, fields));
   }
 
-  function setActive(light, active, now) {
+  function setActive(light, active, now, others) {
     const last = current(light);
+    if (active) refuseDuplicate(light.id, last, others);
     return withVersion(light, Object.assign({}, last, { from: firstNight(last, now), active }));
   }
 
@@ -515,7 +534,7 @@
       "", ask].join("\n");
   }
 
-  return { SCHEMA, SITES, CHECK_DAYS, solarElevation, tonight, windowOf, sunTimes, formatTime, formatNight, reasons, firstNight,
+  return { SCHEMA, SITES, CHECK_DAYS, solarElevation, tonight, windowOf, sunTimes, formatTime, formatNight, reasons, change, firstNight,
     saveLight, setActive, nights, planned, upcoming, isTonight, makeCheck, summary, emptyState, parseBackup, calendar, googleLinks, shareText,
     requestDraft };
 });

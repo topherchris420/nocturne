@@ -41,6 +41,22 @@ Drafts are generated for review only. No email, service request or calendar invi
 
 Municipal changes continue through [Nocturne's existing integration workflow](INTEGRATION.md): controller capability, contract/owner approval, engineering review, import and readback. Public/federal circuits are always request-only in DC Tonight, even if somebody ticks its permission box. That keeps this simple tool within its intended scope.
 
+## The version in your browser
+
+[Set up a light](https://nocturne-blue-delta.vercel.app/tonight/index.html) needs no installation. It turns this page's routine into one that repeats, for a person with a phone rather than a terminal. It asks for the same declarations as the project fields below (permission, existing control, reviewed service, rollback, evidence, baseline) plus how each morning's check will be made, and a light doesn't start until all of them are there.
+
+How it counts, where a repeating routine needs a rule of its own:
+
+- **A night counts only when someone records it.** Checks open when the window ends and stay open for seven days, so Monday can cover a weekend. After that a night stays "not checked", with no credit.
+- **"Done" is a statement** shown beside the button: off (or closed) for the whole window, people had the light they needed, nothing else left on in its place. Shorter actual times can be entered. "Problem" needs a note. Skipped, problem and unchecked nights earn nothing.
+- **Only hours between sunset and sunrise count**, using the same solar clock as the rest of Nocturne. A 06:00 end in June would otherwise credit daylight. The one-night packet above has no such limit, so its total for a summer night can be higher.
+- **Clock changes never add time.** If a start or end time is skipped or repeated, the shorter window is used.
+- **Edits don't rewrite the record.** New hours, nights or watts apply from the next window that hasn't begun. Changing the hours, nights, place or switch clears the owner's agreement and the service review, so they have to be confirmed again.
+- **One switch, one light.** The same switch can't run under two names, so its hours aren't counted twice.
+- Electricity is input watts × recorded hours ÷ 1,000, only with a stated source for the watts. Blinds get no electricity credit. Streetlights and other people's lights become a message to send yourself, never a task or a credit.
+
+What it can't do: the record is self-reported and lives in one browser, so two people with two phones have two records. Clearing the browser's data erases it; download a backup. There are 17 cities to choose from, and choosing a nearby one shifts sunset and sunrise slightly. The Google Calendar links send the light's name and times to Google; nothing else leaves the page unless you share or download it.
+
 ## Use the tools
 
 After installing the repository:

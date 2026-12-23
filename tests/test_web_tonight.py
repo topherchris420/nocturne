@@ -303,6 +303,31 @@ def test_a_stopped_light_expects_nothing_until_it_starts_again():
     assert nights == ["2026-12-01", "2026-12-02", "2026-12-08", "2026-12-09"]
 
 
+@pytest.mark.parametrize("key, value", [("start", "21:00"), ("end", "07:00"), ("days", [1]), ("circuit", "Panel C"),
+                                        ("location", "Roof"), ("kind", "close_blinds"), ("city", "nyc")])
+def test_agreement_covers_only_what_was_agreed(key, value):
+    changed = call("change", light_fields(), key, value)
+    assert changed[key] == value
+    assert [changed[k] for k in ("authorized", "service_reviewed", "baseline_on")] == [False, False, False]
+    assert call("reasons", changed)                           # so it can't run until people confirm again
+
+
+@pytest.mark.parametrize("key, value", [("start", "22:00"), ("watts", 100), ("how", "Timer log"), ("label", "Sign")])
+def test_other_edits_keep_the_agreement(key, value):
+    assert call("reasons", call("change", light_fields(), key, value)) == []
+
+
+def test_one_switch_is_counted_once():
+    first, now = routine(), ms("2026-12-01T15:00")
+    same = light_fields(label="Sign again", circuit=" panel b, SWITCH 4")
+    assert "Front sign" in fails("saveLight", None, same, now, "again", [first])
+    call("saveLight", None, light_fields(circuit="Panel B, switch 5"), now, "other", [first])
+    call("saveLight", first, light_fields(watts=50), now, "sign", [first])                  # itself is not a duplicate
+    stopped = call("setActive", first, False, now)
+    again = call("saveLight", None, same, now, "again", [stopped])
+    assert "Sign again" in fails("setActive", stopped, True, now, [stopped, again])
+
+
 # ------------------------------------------------------------ backups
 def saved_state():
     light = routine()

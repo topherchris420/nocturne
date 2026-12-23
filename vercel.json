@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/tonight",
+      "destination": "/tonight/index.html",
+      "permanent": false
+    }
+  ]
 }

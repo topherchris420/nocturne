@@ -244,7 +244,7 @@
           button("Start over", () => { if (confirm("Erase the record in this browser?")) { write(KEY, null); load(); render(); } }, "bad")));
     }
     const draft = readDraft();
-    const resume = draft && !draft.id && draft.fields.label ? h("p", {}, h("a", { href: `#/new/${draft.step || 1}` }, `Finish setting up ${draft.fields.label}`)) : null;
+    const resume = draft && draft.fields.label ? h("p", {}, h("a", { href: `#/new/${draft.step || 1}` }, `Finish setting up ${draft.fields.label}`)) : null;
     if (!state.lights.length) {
       return h("div", { class: "home" }, h("div", {}, h("h1", { tabindex: "-1" }, "Switch off a light nobody needs tonight"),
         h("p", { class: "lede" }, "A sign, a facade, an empty floor. Say when nobody needs it and who switches it off. Each morning, one tap records whether it happened."),
@@ -282,7 +282,8 @@
   const nextText = (n) => `${E.isTonight(n, now()) ? "tonight" : night(n.night)}, ${time(n.start, n.version.city)} to ${time(n.end, n.version.city)}`;
 
   // ---------------------------------------------------------------- setting up
-  function readDraft() { try { const d = JSON.parse(read(DRAFT)); return d && d.fields ? d : null; } catch (e) { return null; } }
+  const draftKey = (id) => (id ? `${DRAFT}-${id}` : DRAFT);
+  function readDraft(id) { try { const d = JSON.parse(read(draftKey(id))); return d && d.fields ? d : null; } catch (e) { return null; } }
   function guessCity() {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return (E.SITES.find((s) => s.zone === zone) || E.SITES[0]).key;
@@ -294,16 +295,19 @@
   function setup(id, step) {
     const light = id && state.lights.find((l) => l.id === id);
     if (id && !light) return missingPage();
-    let draft = readDraft();
-    if (!draft || (draft.id || null) !== (id || null)) {
+    let draft = readDraft(id);
+    if (!draft) {
       const fields = light ? Object.assign({}, current(light)) : blank();
       delete fields.from;
       delete fields.active;
-      draft = { id: id || null, fields };
+      draft = { fields };
     }
     const f = draft.fields, base = id ? `#/light/${id}/edit/` : "#/new/", blinds = f.kind === "close_blinds";
-    const keep = () => write(DRAFT, JSON.stringify(Object.assign(draft, { step })));
-    const set = (name, value) => { f[name] = value; keep(); };
+    const set = (name, value) => {
+      Object.assign(f, E.change(f, name, value));
+      write(draftKey(id), JSON.stringify(Object.assign(draft, { step })));
+      for (const flag of ["authorized", "service_reviewed", "baseline_on"]) if ($("f-" + flag)) $("f-" + flag).checked = f[flag];
+    };
     const text = (name, label, hint, props) => h("div", { class: "question" }, h("label", { for: "f-" + name }, label), hint && h("p", { class: "hint", id: "h-" + name }, hint),
       h("input", Object.assign({ class: "input", id: "f-" + name, "aria-describedby": hint && "h-" + name, value: f[name], maxlength: "500", oninput: (e) => set(name, e.target.value) }, props)));
     const agree = (name, label) => h("label", { class: "agree" }, h("input", { type: "checkbox", id: "f-" + name, checked: f[name], onchange: (e) => set(name, e.target.checked) }), h("span", {}, label));
@@ -361,17 +365,17 @@
     const missing = h("div", {});
     const showMissing = () => {
       const left = final ? E.reasons(Object.assign({}, f, trimmed(f))) : [];
-      missing.replaceChildren(...(left.length ? [h("div", { class: "note question" }, h("p", {}, "You can save now, but it won’t start until these are done:"),
+      missing.replaceChildren(...(left.length ? [h("div", { class: "note question" }, h("p", {}, id ? "You can save now, but it won’t run until these are confirmed for the hours, nights and switch as they are now:" : "You can save now, but it won’t start until these are done:"),
         h("ul", { class: "missing" }, left.map((r) => h("li", {}, stepOf(r) === at ? r : linkButton(r, () => go(base + stepOf(r)))))))] : []));
-      if (save) save.textContent = left.length ? "Save for later" : id ? `Save, from ${night(starts())}` : `Start on ${night(starts())}`;
+      if (save) save.textContent = left.length ? "Save for later" : light && !current(light).active ? "Save" : id ? `Save, from ${night(starts())}` : `Start on ${night(starts())}`;
     };
     const starts = () => { try { return E.saveLight(light || null, trimmed(f), now(), id || "new").versions.slice(-1)[0].from; } catch (e) { return E.tonight(f.city, now()); } };
     const error = h("p", { class: "error", role: "alert" });
     const save = final ? button("Save", () => {
       try {
-        const saved = E.saveLight(light || null, trimmed(f), now(), id || (crypto.randomUUID ? crypto.randomUUID() : "light-" + now() + "-" + Math.floor(Math.random() * 1e6)));
+        const saved = E.saveLight(light || null, trimmed(f), now(), id || (crypto.randomUUID ? crypto.randomUUID() : "light-" + now() + "-" + Math.floor(Math.random() * 1e6)), state.lights);
         replaceLight(saved);
-        write(DRAFT, null);
+        write(draftKey(id), null);
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
         say(`${current(saved).label || "Light"} saved.`);
         go(`#/light/${saved.id}`);
@@ -383,7 +387,7 @@
       h("p", { class: "steps" }, `Step ${at} of ${steps.length}`), h("h1", { tabindex: "-1" }, title), questions, missing, error,
       h("div", { class: "row nav" }, final ? save : h("button", { type: "submit", class: "button main" }, "Next"),
         at > 1 ? h("a", { class: "button", href: base + (at - 1) }, "Back") : null,
-        linkButton(id ? "Discard changes" : "Discard", () => { write(DRAFT, null); go(id ? `#/light/${id}` : "#/"); })));
+        linkButton(id ? "Discard changes" : "Discard", () => { write(draftKey(id), null); go(id ? `#/light/${id}` : "#/"); })));
     return form;
   }
   const trimmed = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]));
@@ -416,9 +420,14 @@
       open.length ? h("section", { class: "block" }, h("h2", {}, "The last week"), byField(), doneMeans([v.kind]), h("ul", { class: "plain extra" }, open.map(nightItem))) : null,
       h("section", { class: "block" }, h("h2", {}, "Settings"), facts(v),
         h("div", { class: "row extra" }, h("a", { class: "button", href: `#/light/${id}/edit/1` }, "Edit"),
-          button(v.active ? "Stop" : "Start again", () => { replaceLight(E.setActive(light, !v.active, now())); say(v.active ? `${v.label} stopped. Delete its calendar reminders too.` : `${v.label} started again.`); render(); }),
+          button(v.active ? "Stop" : "Start again", () => {
+            try { replaceLight(E.setActive(light, !v.active, now(), state.lights)); } catch (e) { say(e.message); return; }
+            say(v.active ? `${v.label} stopped. Delete its calendar reminders too.` : `${v.label} started again.`);
+            render();
+          }),
           button("Delete", () => { if (confirm(`Delete ${v.label || "this light"} and its record of ${plural(all.length, "night", "nights")}? Download a backup first if you want to keep it.`)) {
             update((s) => Object.assign({}, s, { lights: s.lights.filter((l) => l.id !== id), checks: s.checks.filter((c) => c.light_id !== id) }));
+            write(draftKey(id), null);
             say("Deleted.");
             go("#/");
           } }, "bad"))));
