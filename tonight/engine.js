@@ -292,6 +292,8 @@
     return out;
   }
   const upcoming = (light, now) => planned(light, now, 1)[0] || null;
+  // Under way, or beginning on today's date there. At breakfast "tonight" already means this evening.
+  const isTonight = (next, now) => next.underway || next.night === tonight(next.version.city, now + DAY / 2);
 
   function makeCheck(light, night, given, now) {
     const version = plannedFor(light, night);
@@ -364,12 +366,14 @@
       const checks = raw.checks.map((c) => {
         const light = c && byId.get(c.light_id);
         need(light && isNight(c.night), "a check belongs to no light.");
-        const name = `the check for ${c.night}`;
+        const name = `the check for ${formatNight(c.night, { month: "long", day: "numeric", year: "numeric" })}`;
         need(!seen.has(c.light_id + c.night), `${name} appears twice.`);
         seen.add(c.light_id + c.night);
         const recorded = instantOf(c.recorded_at);
         need(recorded <= now + DAY, `${name} has a damaged or future date.`);
-        const made = makeCheck(light, c.night, { status: c.status, by: c.by, note: c.note }, recorded);
+        let made;
+        try { made = makeCheck(light, c.night, { status: c.status, by: c.by, note: c.note }, recorded); }
+        catch (e) { throw new Error(`${name} is incomplete or damaged. (${e.message})`); }
         const window = windowOf(plannedFor(light, c.night), c.night);
         if (c.status === "done") {
           const from = instantOf(c.started_at), to = instantOf(c.ended_at);
@@ -512,6 +516,6 @@
   }
 
   return { SCHEMA, SITES, CHECK_DAYS, solarElevation, tonight, windowOf, sunTimes, formatTime, formatNight, reasons, firstNight,
-    saveLight, setActive, nights, planned, upcoming, makeCheck, summary, emptyState, parseBackup, calendar, googleLinks, shareText,
+    saveLight, setActive, nights, planned, upcoming, isTonight, makeCheck, summary, emptyState, parseBackup, calendar, googleLinks, shareText,
     requestDraft };
 });

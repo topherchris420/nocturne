@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Nothing here may contact another server: what a building enters stays in its browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tonight, by Nocturne</title>
+<meta name="description" content="Pick a light nobody needs overnight, say who switches it off, and record each morning whether it happened. Free, no account, works on a phone.">
+<meta name="theme-color" content="#f7f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Ccircle r='10.5' fill='%231c1a17'/%3E%3Cpath d='M0 -8A8 8 0 0 1 0 8A2.8 8 0 0 0 0 -8Z' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5"/><path d="M0 -10A10 10 0 0 1 0 10A3.5 10 0 0 0 0 -10Z"/></svg>Nocturne</a>
+  <a href="#/" id="home">Your lights</a>
+</header>
+<div id="warning" class="warning" role="alert" hidden></div>
+<main id="app"><noscript><p>This page needs JavaScript. It runs entirely in your browser and sends nothing.</p></noscript></main>
+<div id="status" class="status" role="status"></div>
+<footer class="foot">
+  <p>No account. What you enter stays in this browser unless you share it.</p>
+  <p>Hours and electricity are your own records and estimates. Nocturne doesn’t switch lights and doesn’t measure the sky. <a href="https://github.com/topherchris420/nocturne/blob/main/docs/TONIGHT.md">How it counts</a></p>
+</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

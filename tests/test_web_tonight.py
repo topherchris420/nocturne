@@ -134,6 +134,15 @@ def test_the_night_belongs_to_its_evening_until_noon_in_the_building_s_city():
     assert call("tonight", "auckland", ms("2026-12-23T12:00")) == "2026-12-23"   # 06:00 on the 24th there
 
 
+def test_the_coming_evening_is_today_s_even_before_noon():
+    light = routine()
+    assert call("isTonight", call("upcoming", light, ms("2026-12-23T08:30")), ms("2026-12-23T08:30"))
+    assert call("isTonight", call("upcoming", light, ms("2026-12-23T23:30")), ms("2026-12-23T23:30"))
+    assert call("isTonight", call("upcoming", light, ms("2026-12-24T02:00")), ms("2026-12-24T02:00"))     # still under way
+    fridays = routine(days=[5])                               # December 23, 2026 is a Wednesday
+    assert not call("isTonight", call("upcoming", fridays, ms("2026-12-23T08:30")), ms("2026-12-23T08:30"))
+
+
 # ------------------------------------------------------------ what makes a light ready
 def python_action(fields):
     keep = ("kind", "label", "location", "circuit", "owner", "start", "end", "preserve", "rollback", "evidence",
@@ -335,6 +344,10 @@ def corrupt(path, value):
 def test_a_damaged_backup_is_refused(path, value):
     message = fails("parseBackup", corrupt(path, value), ms(NOW))
     assert "backup" in message.lower() and "undefined" not in message and "Cannot read" not in message
+
+
+def test_a_damaged_check_is_named():
+    assert "December 2" in fails("parseBackup", corrupt(["checks", 0, "by"], ""), ms(NOW))
 
 
 @pytest.mark.parametrize("text", ["", "not json", "[]", "null", "{}"])
