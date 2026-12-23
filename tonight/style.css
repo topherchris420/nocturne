@@ -144,6 +144,11 @@ legend + .pick, legend + .pair { margin-top: 8px; }
 .scroll { overflow-x: auto; }
 @media (min-width: 40rem) { .facts.two { grid-template-columns: 1fr 1fr; } }
 
+/* Shown after a wait, so an ordinary visit never flashes it. */
+.unloaded { visibility: hidden; animation: unloaded 0s 3s forwards; }
+@keyframes unloaded { to { visibility: visible; } }
+.unloaded .button { margin-top: 24px; }
+@media (scripting: none) { .unloaded { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wall .window { transition: none; } }
 @media print {
   :root, :root[data-sky="night"] { --page: #fff; --ink: #000; --soft: #333; --rule: #999; --edge: #555; color-scheme: light; }
