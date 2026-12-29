@@ -15,6 +15,13 @@
   <sub>The screens are real. The sign and its record are invented.</sub>
 </p>
 
+<p align="center">
+  <strong>One light. One responsible person. One morning record.</strong><br>
+  <a href="https://nocturne-blue-delta.vercel.app/tonight/index.html">Try the browser tool</a> ·
+  <a href="https://nocturne-blue-delta.vercel.app/examples/restoration/report.html">Explore the district planner</a> ·
+  <a href="#whats-proven-and-what-isnt">Evidence and limits</a>
+</p>
+
 ## It was never anyone's job
 
 Buildings already have the switches, timers and blinds. What's missing is a person, a time, and a way to know it happened. Nocturne gives you those three, with nothing to install or buy.
